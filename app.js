@@ -47,6 +47,29 @@ function fmt(n) {
   return Number(n.toFixed(2)).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
 }
 
+/* Склонение единиц: «1 таблетка», «2 таблетки», «5 таблеток», «0,5 таблетки» */
+const UNIT_FORMS = [
+  { stem: 'таблет', forms: ['таблетка', 'таблетки', 'таблеток'] },
+  { stem: 'пипет', forms: ['пипетка', 'пипетки', 'пипеток'] },
+];
+
+function pluralIndex(n) {
+  if (!Number.isInteger(n)) return 1; // дробное число: «0,5 таблетки»
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 0;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 1;
+  return 2;
+}
+
+function unitLabel(value, unit) {
+  const m = unit.match(/^(\S+)([\s\S]*)$/);
+  if (!m) return unit;
+  const first = norm(m[1]);
+  const entry = UNIT_FORMS.find((u) => first.startsWith(u.stem));
+  if (!entry) return unit;
+  return entry.forms[pluralIndex(Number(value.toFixed(2)))] + m[2];
+}
+
 function escapeRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -278,7 +301,7 @@ function renderDose(row, weight) {
       meta.push(`Расчёт: ${fmt(row.dose)} на ${fmt(row.per)} кг × ${fmt(weight)} кг`);
     }
     main.appendChild(el('span', 'dose-num', fmt(value)));
-    if (row.unit) main.appendChild(el('span', 'dose-unit', row.unit));
+    if (row.unit) main.appendChild(el('span', 'dose-unit', unitLabel(value, row.unit)));
   }
   box.appendChild(main);
 
