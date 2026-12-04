@@ -4,8 +4,8 @@
    Данные лежат в папке data/ в формате CSV (UTF-8, разделитель «,» или «;»).
    Чтобы обновить базу, замените эти файлы (можно редактировать в Excel). */
 const CONFIG = {
-  FILE_DRUGS: 'data/preparaty.csv',
-  FILE_DOSES: 'data/doza.csv',
+  FILE_DRUGS: 'preparaty.csv',
+  FILE_DOSES: 'doza.csv',
   MAX_OPTIONS: 40,
 };
 
