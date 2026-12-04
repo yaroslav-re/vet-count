@@ -316,7 +316,7 @@ function renderDrug(drug, animal, weight) {
 
   const head = el('div', 'drug-head');
   head.appendChild(el('h3', '', drug.name));
-  if (drug.price !== null) head.appendChild(el('span', 'price', `${fmt(drug.price)} ₽`));
+  // if (drug.price !== null) head.appendChild(el('span', 'price', `${fmt(drug.price)} ₽`));
   card.appendChild(head);
 
   const tags = el('div', 'tags');
