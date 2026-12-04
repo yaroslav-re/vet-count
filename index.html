@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВетСправочник: подбор препаратов</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>ВетСправочник</h1>
+      <p class="lead">Выберите животное, укажите вес и симптом. Справочник подберёт препараты и рассчитает дозу.</p>
+    </header>
+
+    <form id="form" class="card form" autocomplete="off" novalidate>
+      <fieldset class="field">
+        <legend>Животное</legend>
+        <div class="segmented">
+          <input type="radio" name="animal" id="animal-cat" value="кошка" checked>
+          <label for="animal-cat">Кошка</label>
+          <input type="radio" name="animal" id="animal-dog" value="собака">
+          <label for="animal-dog">Собака</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="weight">Вес животного</label>
+        <div class="input-unit">
+          <input type="text" id="weight" inputmode="decimal" placeholder="например, 4,5">
+          <span class="unit">кг</span>
+        </div>
+      </div>
+
+      <div class="field combo">
+        <label for="symptom">Симптом</label>
+        <input type="text" id="symptom" role="combobox" aria-autocomplete="list"
+               aria-expanded="false" aria-controls="symptom-list"
+               placeholder="начните вводить симптом и выберите наиболее подходящий" disabled>
+        <ul id="symptom-list" class="options" role="listbox" hidden></ul>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <button type="submit" id="submit" class="btn" disabled>Подобрать препараты</button>
+    </form>
+
+    <p id="status" class="status" aria-live="polite">Загрузка данных…</p>
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer class="footer">
+      Учебный справочник. Дозы ориентировочные: препарат, дозу и курс лечения назначает ветеринарный врач.
+    </footer>
+  </main>
+</body>
+</html>
